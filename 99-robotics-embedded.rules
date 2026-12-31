@@ -1,0 +1,14 @@
+# Persistent symlinks & dialout permissions for robotics/embedded USB hardware
+# Install: sudo cp 99-robotics-embedded.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# CP210x UART Bridge (ESP32 / RPLiDAR)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE="0666", GROUP="dialout", SYMLINK+="esp32_cp210x"
+
+# CH340 / CH341 USB-Serial (ESP32-C3 / Arduino Nano clones)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", MODE="0666", GROUP="dialout", SYMLINK+="mcu_ch340"
+
+# Espressif Native USB JTAG/Serial (Seeed XIAO ESP32-S3 / ESP32-C3)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", MODE="0666", GROUP="dialout", SYMLINK+="esp32_s3"
+
+# STMicroelectronics ST-Link V2 (STM32 Blue Pill)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", MODE="0666", GROUP="plugdev"
