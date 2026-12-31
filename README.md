@@ -5,7 +5,7 @@ One-command Ubuntu setup for ROS 2 (Humble / Jazzy) workflows, Gazebo cleanup, a
 ## Quick Install
 
 ```bash
-git clone [https://github.com/vhmedofficial/ros2-ee-dotfiles.git](https://github.com/vhmedofficial/ros2-ee-dotfiles.git) ~/ros2-ee-dotfiles
+git clone https://github.com/vhmedofficial/ros2-ee-dotfiles.git ~/ros2-ee-dotfiles
 cd ~/ros2-ee-dotfiles
 chmod +x install.sh
 ./install.sh --udev
